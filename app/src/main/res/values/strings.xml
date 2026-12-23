@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سينما ترجم</string>
+    <string name="notification_channel_name">خدمة الترجمة الفورية</string>
+    <string name="notification_channel_desc">يعرض حالة التقاط الصوت الداخلي ويتيح التحكم في الترجمة أثناء المشاهدة</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_resume">استئناف</string>
+    <string name="action_stop">إيقاف</string>
+</resources>

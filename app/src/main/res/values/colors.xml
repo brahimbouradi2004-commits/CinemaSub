@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cinema_bg">#080B10</color>
+    <color name="cinema_surface">#111722</color>
+    <color name="cinema_gold">#E5A93C</color>
+    <color name="cinema_icon_bg">#0C111B</color>
+</resources>

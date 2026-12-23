@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer gold ring glow -->
+    <path
+        android:fillColor="#1AE5A93C"
+        android:pathData="M54,18a36,36 0 1,0 0,72a36,36 0 1,0 0,-72z" />
+    <!-- Cinema screen frame -->
+    <path
+        android:fillColor="#141C2B"
+        android:strokeColor="#E5A93C"
+        android:strokeWidth="3.2"
+        android:pathData="M30,34h48a6,6 0 0,1 6,6v28a6,6 0 0,1 -6,6h-48a6,6 0 0,1 -6,-6v-28a6,6 0 0,1 6,-6z" />
+    <!-- Play / audio triangle hint -->
+    <path
+        android:fillColor="#E5A93C"
+        android:pathData="M48,43l16,9 -16,9z" />
+    <!-- Subtitle lines underneath -->
+    <path
+        android:fillColor="#F3F5F8"
+        android:pathData="M35,66h38a1.6,1.6 0 0,1 0,3.2h-38a1.6,1.6 0 0,1 0,-3.2z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M42,78h24a1.8,1.8 0 0,1 0,3.6h-24a1.8,1.8 0 0,1 0,-3.6z" />
+</vector>
