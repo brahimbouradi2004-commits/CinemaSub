@@ -1,0 +1,51 @@
+name: Build & Release APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Debug APK
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk CinemaSub-v1.0.0.apk
+
+      - name: Upload APK as Workflow Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinemaSub-APK
+          path: CinemaSub-v1.0.0.apk
+          retention-days: 90
+
+      - name: Attach APK to Release v1.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release upload v1.0.0 CinemaSub-v1.0.0.apk --clobber
+          else
+            gh release create v1.0.0 CinemaSub-v1.0.0.apk \
+              --title "سينما ترجم v1.0.0 — APK جاهز للتثبيت" \
+              --notes "ملف APK جاهز للتثبيت المباشر على أجهزة Android 10 فأحدث (بمحاذاة 16KB لأجهزة Android 15)."
+          fi
